@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # IoT-Based Intelligent Crop Disease Early Warning System Using Edge AI
 
 A working implementation of the system described in the paper: a

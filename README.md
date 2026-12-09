@@ -187,3 +187,31 @@ flowchart TD
 
 ### 3. Risk Alert
 ![Crop Disease Risk Alert](screenshots/risk-alert.png)
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Computer Vision | OpenCV |
+| AI / Deep Learning | TensorFlow, TensorFlow Lite |
+| AI Model | MobileNetV3-Small |
+| Backend | Flask |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
+| Sensor Simulation | Python, CSV |
+| Data Processing | NumPy, Pandas |
+| Development Environment | Visual Studio Code |
+| Version Control | Git and GitHub |
+
+## Key Features
+
+- Crop leaf image processing using computer vision.
+- AI-based crop disease prediction.
+- TensorFlow Lite model for lightweight inference.
+- Simulated IoT environmental sensor monitoring.
+- Combined visual and environmental risk assessment.
+- Early warning alerts for potential crop disease risks.
+- Web-based monitoring dashboard.
+- SQLite-based data storage.
+- PDF and CSV report generation.

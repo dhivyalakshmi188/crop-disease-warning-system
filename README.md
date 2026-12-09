@@ -160,7 +160,3 @@ All of the paper's tunable numbers (fusion weights `w_v`/`w_e`, alert
 thresholds, disease-favorable environmental ranges, disease classes) live
 in one place: **`config.py`**. Change a number there and every module
 picks it up automatically.
-# crop-disease-warning-system
-IoT-Based Intelligent Crop Disease Early Warning System Using Edge AI
-# crop-disease-warning-system
-IoT-Based Intelligent Crop Disease Early Warning System Using Edge AI

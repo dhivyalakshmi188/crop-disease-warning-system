@@ -161,6 +161,70 @@ thresholds, disease-favorable environmental ranges, disease classes) live
 in one place: **`config.py`**. Change a number there and every module
 picks it up automatically.
 
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/dhivyalakshmi188/crop-disease-warning-system.git
+cd crop-disease-warning-system
+```
+
+### 2. Create a Python Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows PowerShell:**
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+For the lightweight dashboard and demo pipeline:
+
+```bash
+pip install Flask==3.0.3
+```
+
+For the full AI inference environment:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Application
+
+Start the main project pipeline:
+
+```bash
+python main.py
+```
+
+In a separate terminal, activate the virtual environment and start the Flask dashboard:
+
+```bash
+python dashboard/app.py
+```
+
+### 5. Open the Dashboard
+
+Visit the following address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+**Note:** The project supports a software-based demonstration using simulated IoT sensor readings. Physical IoT hardware is not required for the demonstration.
 
 ## System Architecture
 

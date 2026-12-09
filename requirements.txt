@@ -1,0 +1,10 @@
+# Core (needed for demo mode: main.py + dashboard)
+Flask==3.0.3
+
+# Needed only if you switch config.DEMO_MODE = False and train / run
+# real inference. Comment these out if you only want the demo pipeline
+# (they are a larger install and TensorFlow can take a while on first
+# install).
+tensorflow==2.20.0
+Pillow==10.4.0
+numpy

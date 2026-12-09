@@ -1,0 +1,33 @@
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private credentials
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Dataset folders
+data/train/
+data/val/
+
+# Generated CSV logs
+logs/*.csv
+
+#PlantVillage traning dataset
+data/PlantVillage/

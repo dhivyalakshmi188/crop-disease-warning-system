@@ -160,3 +160,20 @@ All of the paper's tunable numbers (fusion weights `w_v`/`w_e`, alert
 thresholds, disease-favorable environmental ranges, disease classes) live
 in one place: **`config.py`**. Change a number there and every module
 picks it up automatically.
+
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Simulated IoT Sensors<br/>Temperature, Humidity, Soil"]
+    B["Edge AI<br/>OpenCV + MobileNetV3-Small"]
+    C["Data Fusion Engine<br/>Visual and Environmental Risk"]
+    D["Early Warning System<br/>Risk Assessment and Alerts"]
+    E["Flask Web Dashboard<br/>Monitoring and Visualisation"]
+
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+```

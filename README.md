@@ -177,3 +177,13 @@ flowchart TD
     C --> D
     D --> E
 ```
+## Project Screenshots
+
+### 1. Main Dashboard
+![Crop Disease Early Warning System Dashboard](screenshots/dashboard.png)
+
+### 2. Disease Prediction
+![Disease Prediction Result](screenshots/disease-prediction.png)
+
+### 3. Risk Alert
+![Crop Disease Risk Alert](screenshots/risk-alert.png)

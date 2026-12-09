@@ -17,9 +17,7 @@ Two modes:
 import os
 import random
 import time
-
 import config
-
 
 class DiseaseDetector:
     def __init__(self, demo_mode: bool = None):

@@ -105,13 +105,15 @@ pip install -r requirements.txt
 Open **two terminals** in VS Code (click the `+` icon in the terminal panel
 to split/add a second one).
 
+---
+
 **Terminal 1 — run the sensing/inference/alert loop:**
 ```bash
 python main.py
 ```
-You'll see sensor readings and predictions print every few seconds, and
-full alert boxes print whenever the fused risk score crosses a threshold.
-Press `Ctrl+C` to stop it.
+
+You'll see sensor readings and predictions print every few seconds, and full alert boxes print whenever the fused risk score crosses a threshold. Press Ctrl+C to stop it.
+
 
 **Terminal 2 — run the live dashboard:**
 ```bash
@@ -173,6 +175,8 @@ picks it up automatically.
 
 
 ## System Architecture
+
+![System Architecture]
 
 ```mermaid
 flowchart TD

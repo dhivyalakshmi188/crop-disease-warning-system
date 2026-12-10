@@ -17,13 +17,14 @@ import os
 #                       a realistic mock distribution. Good for first run.
 # DEMO_MODE = False -> uses a real trained model (models/crop_disease_model.tflite)
 #                       and reads real images from CAMERA_SOURCE.
-DEMO_MODE = False
+DEMO_MODE = True
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "crop_disease_model.tflite")
 TEST_IMAGE_PATH = os.path.join(BASE_DIR, "test_images", "test.jpg")
 LOG_PATH = os.path.join(BASE_DIR, "logs", "system_log.csv")
 ALERTS_LOG_PATH = os.path.join(BASE_DIR, "logs", "alerts_log.csv")
+DATABASE_PATH = os.path.join(BASE_DIR, "logs", "crop_disease.db")
 
 # Camera source: 0 = default webcam, or a folder of images for DEMO_MODE
 CAMERA_SOURCE = 0
@@ -86,13 +87,19 @@ ALERT_THRESHOLDS = {
 }
 
 RECOMMENDED_ACTIONS = {
-    "early_blight": "Apply fungicide within 24 hours. Isolate affected area.",
-    "late_blight": "Apply copper-based fungicide immediately. Remove infected leaves.",
-    "leaf_spot": "Improve air circulation. Apply appropriate fungicide.",
-    "rust": "Apply rust-specific fungicide. Avoid overhead irrigation.",
-    "powdery_mildew": "Apply sulfur-based fungicide. Reduce humidity around plants.",
-    "healthy": "No action required. Continue routine monitoring.",
+    "Pepper__bell___Bacterial_spot":
+        "Remove affected leaves, avoid overhead irrigation, and consult an agricultural advisor.",
+
+    "Pepper__bell___healthy":
+        "No action required. Continue routine crop monitoring.",
+
+    "Potato___Early_blight":
+        "Remove affected leaves, improve field sanitation, and consult an agricultural advisor about suitable fungicide treatment.",
+
+    "Potato___Late_blight":
+        "Isolate affected plants, remove infected material safely, and seek prompt agricultural advice.",
 }
+
 
 # ---------------------------------------------------------------------
 # DELIVERY CHANNELS (Section III-D-3)

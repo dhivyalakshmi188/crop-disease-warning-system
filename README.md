@@ -279,3 +279,65 @@ flowchart TD
 - Web-based monitoring dashboard.
 - SQLite-based data storage.
 - PDF and CSV report generation.
+
+## AI Model and Training Methodology
+
+### 1. Model Architecture
+
+The system uses MobileNetV3-Small as its proposed lightweight convolutional neural network architecture for crop disease classification.
+
+The model is initialized with ImageNet-pretrained weights and adapted through transfer learning for crop disease recognition.
+
+The classification architecture consists of:
+
+- Input image dimensions: 224 × 224 × 3.
+- MobileNetV3-Small feature extraction backbone.
+- Global Average Pooling.
+- Dropout layer (0.2).
+- Dense classification layer with Softmax activation.
+
+### 2. Image Processing
+
+Input images are converted to RGB format and resized to 224 × 224 pixels before inference.
+
+The MobileNetV3 preprocessing function is incorporated into the model architecture to prepare image inputs for feature extraction.
+
+### 3. Model Training
+
+The training pipeline supports labeled crop leaf image datasets organized into training and validation directories.
+
+Training augmentation includes:
+
+- Random rotation.
+- Width and height shifting.
+- Horizontal flipping.
+- Random zoom.
+- Brightness variation.
+
+The model uses the Adam optimizer and categorical cross-entropy loss with label smoothing.
+
+Early stopping and learning-rate reduction callbacks are included to support training management.
+
+### 4. TensorFlow Lite Deployment
+
+The training pipeline exports the trained Keras model into TensorFlow Lite format.
+
+The TensorFlow Lite model is loaded by the inference module to support lightweight model execution.
+
+### 5. Disease Prediction
+
+The inference module produces:
+
+- Predicted disease class.
+- Prediction confidence.
+- Inference latency in milliseconds.
+
+The highest-scoring output class is selected as the predicted disease category.
+
+### 6. Demonstration Mode
+
+The project includes a demonstration mode that does not require a trained model or camera.
+
+In this mode, disease predictions are generated using weighted randomized selection. These predictions are intended to demonstrate the complete software pipeline and are not actual AI model predictions.
+
+The real inference mode uses the trained TensorFlow Lite model.

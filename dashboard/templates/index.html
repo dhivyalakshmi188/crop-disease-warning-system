@@ -1,107 +1,388 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crop Disease Early Warning Dashboard</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
 <style>
-  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #f4f7f5; margin: 0; padding: 24px; color: #1c2b1f; }
-  h1 { font-size: 22px; margin-bottom: 4px; }
-  .subtitle { color: #5c6b5f; margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-  .card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .card .label { font-size: 12px; text-transform: uppercase; color: #8a998c; margin-bottom: 6px; }
-  .card .value { font-size: 24px; font-weight: 600; }
-  .panel { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
-  .panel h2 { font-size: 16px; margin-top: 0; }
-  .alert { border-left: 4px solid #d9822b; background: #fff8f0; padding: 10px 14px; border-radius: 6px; margin-bottom: 10px; }
-  .alert.high { border-color: #c0392b; background: #fdf0ef; }
-  .alert.medium { border-color: #d9822b; background: #fff8f0; }
-  .alert.low { border-color: #2f8f4e; background: #f0f9f2; }
-  .alert .meta { font-size: 12px; color: #777; margin-top: 4px; }
-  canvas { max-height: 260px; }
-  .status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#2f8f4e; margin-right:6px; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f7f5;
+    margin: 0;
+    padding: 24px;
+    color: #1c2b1f;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #5c6b5f;
+    margin-bottom: 24px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #8a998c;
+    margin-bottom: 6px;
+  }
+
+  .card .value {
+    font-size: 24px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .panel {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+  }
+
+  .panel h2 {
+    font-size: 16px;
+    margin-top: 0;
+  }
+
+  .alert {
+    border-left: 4px solid #d9822b;
+    background: #fff8f0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .alert.high {
+    border-color: #c0392b;
+    background: #fdf0ef;
+  }
+
+  .alert.medium {
+    border-color: #d9822b;
+    background: #fff8f0;
+  }
+
+  .alert.low {
+    border-color: #2f8f4e;
+    background: #f0f9f2;
+  }
+
+  .alert .meta {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+  }
+
+  canvas {
+    max-height: 260px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2f8f4e;
+    margin-right: 6px;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      padding: 14px;
+    }
+
+    .grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .card .value {
+      font-size: 19px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 </head>
+
 <body>
-  <h1><span class="status-dot"></span>Crop Disease Early Warning System</h1>
-  <div class="subtitle">Live edge AI + IoT sensor fusion dashboard</div>
 
-  <div class="grid">
-    <div class="card"><div class="label">Temperature</div><div class="value" id="temp">--</div></div>
-    <div class="card"><div class="label">Humidity</div><div class="value" id="hum">--</div></div>
-    <div class="card"><div class="label">Soil Moisture</div><div class="value" id="soil">--</div></div>
-    <div class="card"><div class="label">Leaf Wetness</div><div class="value" id="leaf">--</div></div>
+<h1>
+  <span class="status-dot"></span>
+  Crop Disease Early Warning System
+</h1>
+
+<div class="subtitle">
+  Live Edge AI + IoT Sensor Fusion Dashboard
+</div>
+
+<!-- Environmental Sensor Cards -->
+
+<div class="grid">
+
+  <div class="card">
+    <div class="label">Temperature</div>
+    <div class="value" id="temp">--</div>
   </div>
 
-  <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-    <div class="card"><div class="label">Predicted Disease</div><div class="value" id="disease">--</div></div>
-    <div class="card"><div class="label">Fused Risk Score (R_total)</div><div class="value" id="risk">--</div></div>
-    <div class="card"><div class="label">Inference Latency</div><div class="value" id="latency">--</div></div>
+  <div class="card">
+    <div class="label">Humidity</div>
+    <div class="value" id="hum">--</div>
   </div>
 
-  <div class="panel">
-    <h2>Risk Score Over Time</h2>
-    <canvas id="riskChart"></canvas>
+  <div class="card">
+    <div class="label">Soil Moisture</div>
+    <div class="value" id="soil">--</div>
   </div>
 
-  <div class="panel">
-    <h2>Live Alert Feed</h2>
-    <div id="alerts"><em>No alerts yet.</em></div>
+  <div class="card">
+    <div class="label">Leaf Wetness</div>
+    <div class="value" id="leaf">--</div>
   </div>
+
+</div>
+
+<!-- AI Prediction and Risk Cards -->
+
+<div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+
+  <div class="card">
+    <div class="label">Predicted Disease</div>
+    <div class="value" id="disease">--</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Fused Risk Score (R_total)</div>
+    <div class="value" id="risk">--</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Inference Latency</div>
+    <div class="value" id="latency">--</div>
+  </div>
+
+</div>
+
+<!-- Risk History Chart -->
+
+<div class="panel">
+  <h2>Risk Score Over Time</h2>
+  <canvas id="riskChart"></canvas>
+</div>
+
+<!-- Live Alert Feed -->
+
+<div class="panel">
+  <h2>Live Alert Feed</h2>
+  <div id="alerts">
+    <em>No alerts yet.</em>
+  </div>
+</div>
 
 <script>
+
+// Initialize Risk Chart
+
 const ctx = document.getElementById('riskChart').getContext('2d');
+
 const riskChart = new Chart(ctx, {
   type: 'line',
-  data: { labels: [], datasets: [{ label: 'R_total', data: [], borderColor: '#2f8f4e', tension: 0.3 }] },
-  options: { scales: { y: { min: 0, max: 1 } }, animation: false }
+
+  data: {
+    labels: [],
+    datasets: [{
+      label: 'R_total',
+      data: [],
+      borderColor: '#2f8f4e',
+      tension: 0.3
+    }]
+  },
+
+  options: {
+    scales: {
+      y: {
+        min: 0,
+        max: 1
+      }
+    },
+    animation: false
+  }
 });
 
+
+// Alert Priority Styling
+
 function priorityClass(level) {
+
   if (!level) return '';
+
   if (level.includes('High')) return 'high';
+
   if (level.includes('Medium')) return 'medium';
+
   return 'low';
 }
 
-async function refresh() {
-  const res = await fetch('/api/latest');
-  const data = await res.json();
 
-  if (data.latest) {
-    document.getElementById('temp').textContent = data.latest.temperature_c + ' °C';
-    document.getElementById('hum').textContent = data.latest.humidity_pct + ' %';
-    document.getElementById('soil').textContent = data.latest.soil_moisture_pct + ' %';
-    document.getElementById('leaf').textContent = data.latest.leaf_wetness_hours + ' hrs';
-    document.getElementById('disease').textContent = data.latest.predicted_disease;
-    document.getElementById('risk').textContent = data.latest.r_total;
-    document.getElementById('latency').textContent = data.latest.latency_ms + ' ms';
-  }
+// Format Model Disease Names
 
-  riskChart.data.labels = data.history.map(r => r.timestamp.split('T')[1] || r.timestamp);
-  riskChart.data.datasets[0].data = data.history.map(r => parseFloat(r.r_total));
-  riskChart.update();
+function formatDiseaseName(name) {
 
-  const alertsDiv = document.getElementById('alerts');
-  if (data.alerts.length === 0) {
-    alertsDiv.innerHTML = '<em>No alerts yet.</em>';
-  } else {
-    alertsDiv.innerHTML = data.alerts.map(a => `
-      <div class="alert ${priorityClass(a.risk_level)}">
-        <strong>${a.disease_name}</strong> — ${a.risk_level}
-        <div class="meta">
-          Confidence: ${a.confidence} | Risk Score: ${a.risk_score} | Area: ${a.affected_area}<br>
-          Action: ${a.recommended_action}<br>
-          ${a.environmental_context} — ${a.timestamp}
-        </div>
-      </div>
-    `).join('');
-  }
+  if (!name) return '--';
+
+  return name
+    .split('_')
+    .filter(Boolean)
+    .map(word =>
+      word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    )
+    .join(' ');
 }
 
+
+// Refresh Dashboard Data
+
+async function refresh() {
+
+  try {
+
+    const res = await fetch('/api/latest');
+
+    if (!res.ok) {
+      throw new Error('Dashboard API request failed');
+    }
+
+    const data = await res.json();
+
+    // Latest Sensor and AI Information
+
+    if (data.latest) {
+
+      document.getElementById('temp').textContent =
+        data.latest.temperature_c + ' °C';
+
+      document.getElementById('hum').textContent =
+        data.latest.humidity_pct + ' %';
+
+      document.getElementById('soil').textContent =
+        data.latest.soil_moisture_pct + ' %';
+
+      document.getElementById('leaf').textContent =
+        data.latest.leaf_wetness_hours + ' hrs';
+
+      document.getElementById('disease').textContent =
+        formatDiseaseName(data.latest.predicted_disease);
+
+      document.getElementById('risk').textContent =
+        data.latest.r_total;
+
+      document.getElementById('latency').textContent =
+        data.latest.latency_ms + ' ms';
+    }
+
+
+    // Update Risk History Chart
+
+    const history = data.history || [];
+
+    riskChart.data.labels = history.map(r =>
+      r.timestamp.split('T')[1] || r.timestamp
+    );
+
+    riskChart.data.datasets[0].data = history.map(r =>
+      parseFloat(r.r_total)
+    );
+
+    riskChart.update();
+
+
+    // Update Live Alert Feed
+
+    const alertsDiv = document.getElementById('alerts');
+
+    const alerts = data.alerts || [];
+
+    if (alerts.length === 0) {
+
+      alertsDiv.innerHTML = '<em>No alerts yet.</em>';
+
+    } else {
+
+      alertsDiv.innerHTML = alerts.map(a => `
+
+        <div class="alert ${priorityClass(a.risk_level)}">
+
+          <strong>${a.disease_name}</strong>
+          — ${a.risk_level}
+
+          <div class="meta">
+
+            Confidence: ${a.confidence}
+            | Risk Score: ${a.risk_score}
+            | Area: ${a.affected_area}
+
+            <br>
+
+            Action: ${a.recommended_action}
+
+            <br>
+
+            ${a.environmental_context}
+            — ${a.timestamp}
+
+          </div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+  } catch (error) {
+
+    console.error('Dashboard refresh error:', error);
+
+  }
+
+}
+
+
+// Initial Dashboard Load
+
 refresh();
+
+
+// Automatic Refresh Every 3 Seconds
+
 setInterval(refresh, 3000);
+
 </script>
+
 </body>
 </html>

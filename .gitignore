@@ -31,3 +31,21 @@ logs/*.csv
 
 #PlantVillage traning dataset
 data/PlantVillage/
+# Local database
+logs/*.db
+logs/*.sqlite
+logs/*.sqlite3
+
+# Model training checkpoints
+models/checkpoints/
+
+# Temporary model testing artifacts
+models/*_test.tflite
+models/*_backup.tflite
+
+# Temporary development scripts
+compare_models.py
+evaluate_float32.py
+evaluate_model.py
+test_float32_tflite.py
+test_real_inference.py

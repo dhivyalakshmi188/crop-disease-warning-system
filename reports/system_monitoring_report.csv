@@ -1,0 +1,2 @@
+﻿id,timestamp,temperature_c,humidity_pct,soil_moisture_pct,leaf_wetness_hours,predicted_disease,confidence,latency_ms,environmental_risk,fused_risk
+1,2026-12-09T21:30:03,22.83,66.93,53.47,1.7,Pepper__bell___Bacterial_spot,0.9043,73.11,0.1793,0.6143

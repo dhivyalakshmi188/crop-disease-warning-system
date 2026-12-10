@@ -8,3 +8,6 @@ Flask==3.0.3
 tensorflow==2.20.0
 Pillow==10.4.0
 numpy
+
+# PDF report generation
+reportlab==5.1.3

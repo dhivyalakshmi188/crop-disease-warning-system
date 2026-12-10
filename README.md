@@ -99,33 +99,45 @@ Install all required project dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
 
 ## Part 5 — Run the demo
 
-Open **two terminals** in VS Code (click the `+` icon in the terminal panel
-to split/add a second one).
+Open **two terminals** in VS Code (click the `+` icon in the terminal panel to open a second terminal).
 
----
+### Terminal 1 — Run the sensing, inference, and alert loop
 
-**Terminal 1 — run the sensing/inference/alert loop:**
+Run the following command:
+
 ```bash
 python main.py
 ```
 
-You'll see sensor readings and predictions print every few seconds, and full alert boxes print whenever the fused risk score crosses a threshold. Press Ctrl+C to stop it.
+This starts the crop disease monitoring pipeline. You will see simulated sensor readings, disease predictions, risk scores, and alerts printed in the terminal.
 
+Keep Terminal 1 running.
 
-**Terminal 2 — run the live dashboard:**
+---
+
+### Terminal 2 — Run the Flask web dashboard
+
+Open a second terminal in VS Code and run:
+
 ```bash
 python dashboard/app.py
 ```
-Then open **http://127.0.0.1:5000** in your browser. It auto-refreshes
-every 3 seconds and shows sensor readings, the current risk score, a
-live chart, and the alert feed — leave `main.py` running in Terminal 1
-so there's data flowing in.
 
-That's it — the full pipeline from the paper (Sensing → Edge AI →
-Fusion → Early Warning → Dashboard) is running on your machine.
+Once the Flask server starts, open the following address in your browser:
+
+http://127.0.0.1:5000
+
+The dashboard displays sensor readings, disease risk scores, monitoring charts, and alert history.
+
+Keep both terminals running while using the application.
+
+To stop the application, press `Ctrl + C` in each terminal.
+
+The complete software pipeline — Sensing → Edge AI → Data Fusion → Early Warning → Dashboard — is now running.
 
 ---
 
@@ -152,8 +164,6 @@ To train the model again using your own dataset:
    ```bash
    python edge_ai/train.py --data_dir data --epochs 20
 
----
-
 ## Where each part of the paper maps to code
 
 | Paper section | Code |
@@ -175,8 +185,6 @@ picks it up automatically.
 
 
 ## System Architecture
-
-![System Architecture]
 
 ```mermaid
 flowchart TD

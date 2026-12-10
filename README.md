@@ -1,35 +1,57 @@
 # IoT-Based Intelligent Crop Disease Early Warning System Using Edge AI
 
-A working implementation of the system described in the paper: a
-simulated IoT sensing layer, an edge AI disease-detection layer, a
-multi-modal fusion engine, and an early-warning/alerting system with a
-live web dashboard.
+A software-simulated crop disease early warning system that combines computer vision, MobileNetV3-Small deep learning, simulated IoT sensor readings, multi-modal risk fusion, and automated alerts.
 
-It runs in **DEMO_MODE** out of the box — no camera, no sensors, no
-trained model needed. You'll see simulated sensor readings, mock (but
-realistic) disease predictions, real fusion math, and real alerts
-flowing through the whole pipeline. When you have a dataset, you can
-switch to real training + inference with one config change.
+The system supports two operating modes:
+
+- **Demo mode:** Uses simulated environmental readings and demonstration predictions to show the complete application workflow.
+- **Real inference mode:** Uses a trained MobileNetV3-Small TensorFlow Lite model to classify crop leaf images and calculate disease risk using environmental sensor simulations.
+
+The project currently supports four crop disease classes:
+
+1. Pepper Bell Bacterial Spot
+2. Pepper Bell Healthy
+3. Potato Early Blight
+4. Potato Late Blight
+
+The application includes a Flask monitoring dashboard, SQLite database, alert management, and PDF/CSV report generation.
+
+**Note:** Environmental readings are simulated. The current implementation does not connect to physical IoT hardware.
 
 ```
 crop-disease-warning-system/
-├── config.py              # all thresholds/weights/settings in one place
-├── main.py                # runs the full sense -> infer -> fuse -> alert loop
-├── requirements.txt
-├── sensors/
-│   └── sensor_simulator.py   # Sensing Layer (simulated DHT22, soil, leaf wetness)
-├── edge_ai/
-│   ├── model.py            # MobileNetV3-Small model definition
-│   ├── train.py            # training + INT8 quantization -> .tflite
-│   └── infer.py            # real + demo inference
-├── fusion/
-│   └── fusion_engine.py    # R_total = w_v * P_disease + w_e * F_env
 ├── alerts/
-│   └── alert_manager.py    # prioritization, message generation, delivery
+│   └── alert_manager.py          # Alert prioritization and notification generation
 ├── dashboard/
-│   ├── app.py               # Flask app
-│   └── templates/index.html # live dashboard UI
-└── logs/                    # CSV logs (created automatically when you run it)
+│   ├── app.py                    # Flask web application and API endpoints
+│   └── templates/
+│       └── index.html            # Interactive crop monitoring dashboard
+├── data/                         # Dataset and sample crop leaf images
+├── edge_ai/
+│   ├── model.py                  # MobileNetV3-Small model architecture
+│   ├── train.py                  # Model training and TensorFlow Lite export
+│   └── infer.py                  # Crop disease prediction using the trained model
+├── evaluation/
+│   ├── classification_report.txt # Model performance metrics
+│   └── confusion_matrix.png      # Visual representation of classification results
+├── fusion/
+│   └── fusion_engine.py          # Combines visual and environmental risk scores
+├── logs/                         # CSV logs and SQLite database (generated at runtime)
+├── models/
+│   ├── crop_disease_model.keras  # Trained Keras model
+│   ├── crop_disease_model.tflite # Float32 TensorFlow Lite model
+│   └── class_names.json          # Supported disease class labels
+├── reports/
+│   ├── csv_exporter.py           # Exports monitoring and alert records to CSV
+│   └── report_generator.py       # Generates PDF system reports
+├── sensors/
+│   └── sensor_simulator.py       # Simulates environmental sensor readings
+├── database.py                   # SQLite database creation and data management
+├── evaluation_report.py          # Evaluates the trained model on validation data
+├── config.py                     # Central configuration, thresholds and risk weights
+├── main.py                       # Runs the complete disease warning pipeline
+└── requirements.txt              # Python project dependencies
+
 ```
 
 ---
@@ -73,20 +95,10 @@ You'll know it worked because your terminal prompt now starts with `(venv)`.
 
 ## Part 4 — Install dependencies
 
-For the demo (no training, no real model) you only need Flask:
-
-```bash
-pip install Flask
-```
-
-If you want the full stack including real model training later, install everything:
+Install all required project dependencies:
 
 ```bash
 pip install -r requirements.txt
-```
-
-(TensorFlow is a big download — it's fine to skip it until you're ready
-to train on a real dataset.)
 
 ## Part 5 — Run the demo
 
@@ -115,30 +127,28 @@ Fusion → Early Warning → Dashboard) is running on your machine.
 
 ---
 
-## Switching to real training + inference
+## Training and Real Model Inference
 
-1. Get a labeled leaf-image dataset, e.g. PlantVillage on Kaggle:
-   https://www.kaggle.com/datasets/emmarex/plantdisease
-2. Arrange it as:
-   ```
-   data/train/healthy/*.jpg
-   data/train/early_blight/*.jpg
-   data/val/healthy/*.jpg
-   data/val/early_blight/*.jpg
-   ...
-   ```
-   (folder names = class names; must match `DISEASE_CLASSES` in `config.py`,
-   or just update that list to match your folders).
-3. Install the full requirements: `pip install -r requirements.txt`
-4. Train and export a quantized edge model:
+The project includes a trained MobileNetV3-Small model that supports four classes:
+
+1. Pepper Bell Bacterial Spot
+2. Pepper Bell Healthy
+3. Potato Early Blight
+4. Potato Late Blight
+
+The trained model is available in:
+
+- `models/crop_disease_model.keras`
+- `models/crop_disease_model.tflite`
+
+To train the model again using your own dataset:
+
+1. Organize the dataset into training and validation folders. Each class must have its own subfolder, using the exact class names defined in `config.py`.
+2. Install dependencies using `pip install -r requirements.txt`.
+3. Run the training script:
+
    ```bash
    python edge_ai/train.py --data_dir data --epochs 20
-   ```
-   This produces `models/crop_disease_model.tflite`.
-5. In `config.py`, set `DEMO_MODE = False`. `main.py` will now load your
-   real model. To feed it real images instead of the sample folder, point
-   `run_cycle()` calls at actual captured images (e.g. from a webcam or
-   Raspberry Pi camera module).
 
 ---
 
@@ -150,7 +160,7 @@ Fusion → Early Warning → Dashboard) is running on your machine.
 | III-A-2 Edge Intelligence Layer (preprocessing, inference, decision logic) | `edge_ai/infer.py`, `main.py` |
 | III-A-3 Communication Layer | `alerts/alert_manager.py` (channel stubs), `dashboard/app.py` |
 | III-A-4 Application Layer | `dashboard/` |
-| III-B Edge AI Model Design (MobileNetV3-Small, pruning/quantization) | `edge_ai/model.py`, `edge_ai/train.py` |
+| III-B Edge AI Model Design (MobileNetV3-Small, transfer learning and TensorFlow Lite export) | `edge_ai/model.py`, `edge_ai/train.py` |
 | III-C Multi-Modal Data Fusion (R_total formula) | `fusion/fusion_engine.py` |
 | III-D Early Warning Mechanism (prioritization, messages, delivery) | `alerts/alert_manager.py` |
 
@@ -161,86 +171,28 @@ thresholds, disease-favorable environmental ranges, disease classes) live
 in one place: **`config.py`**. Change a number there and every module
 picks it up automatically.
 
-## Installation and Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/dhivyalakshmi188/crop-disease-warning-system.git
-cd crop-disease-warning-system
-```
-
-### 2. Create a Python Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate the environment:
-
-**Windows PowerShell:**
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-For the lightweight dashboard and demo pipeline:
-
-```bash
-pip install Flask==3.0.3
-```
-
-For the full AI inference environment:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Application
-
-Start the main project pipeline:
-
-```bash
-python main.py
-```
-
-In a separate terminal, activate the virtual environment and start the Flask dashboard:
-
-```bash
-python dashboard/app.py
-```
-
-### 5. Open the Dashboard
-
-Visit the following address in your browser:
-
-```text
-http://127.0.0.1:5000
-```
-
-**Note:** The project supports a software-based demonstration using simulated IoT sensor readings. Physical IoT hardware is not required for the demonstration.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A["Simulated IoT Sensors<br/>Temperature, Humidity, Soil"]
+    A["Simulated IoT Sensors<br/>Temperature, Humidity, Soil Moisture, Leaf Wetness"]
     B["Edge AI<br/>OpenCV + MobileNetV3-Small"]
     C["Data Fusion Engine<br/>Visual and Environmental Risk"]
     D["Early Warning System<br/>Risk Assessment and Alerts"]
-    E["Flask Web Dashboard<br/>Monitoring and Visualisation"]
+    E["Flask Web Dashboard<br/>Live Monitoring"]
+    F["SQLite Database<br/>System Logs and Alert History"]
+    G["PDF and CSV Reports<br/>Monitoring and Alert Records"]
 
     A --> C
     B --> C
     C --> D
     D --> E
+    D --> F
+    E --> F
+    F --> G
 ```
+
 ## Project Screenshots
 
 ### 1. Main Dashboard
@@ -341,3 +293,32 @@ The project includes a demonstration mode that does not require a trained model 
 In this mode, disease predictions are generated using weighted randomized selection. These predictions are intended to demonstrate the complete software pipeline and are not actual AI model predictions.
 
 The real inference mode uses the trained TensorFlow Lite model.
+
+## Model Evaluation Results
+
+The trained MobileNetV3-Small model was evaluated using a held-out validation dataset containing 736 crop leaf images across four classes.
+
+### Overall Performance
+
+| Metric | Result |
+|---|---:|
+| Validation Images | 736 |
+| Correct Predictions | 733 |
+| Incorrect Predictions | 3 |
+| Validation Accuracy | **99.59%** |
+
+### Class-wise Performance
+
+| Disease Class | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Pepper Bell Bacterial Spot | 98.52% | 100.00% | 99.26% |
+| Pepper Bell Healthy | 100.00% | 99.32% | 99.66% |
+| Potato Early Blight | 100.00% | 100.00% | 100.00% |
+| Potato Late Blight | 100.00% | 97.50% | 98.73% |
+
+### Evaluation Files
+
+- `evaluation/classification_report.txt` – Detailed classification metrics.
+- `evaluation/confusion_matrix.png` – Confusion matrix visualization.
+
+**Note:** These results represent performance on the available validation dataset. They do not guarantee the same accuracy under real-world agricultural field conditions.
